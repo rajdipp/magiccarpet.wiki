@@ -140,3 +140,26 @@ Index return types vary based on how they account for dividends, reinvestments, 
 - **Excess Return (ER):** Measures performance above a benchmark.  
 - **Risk-Adjusted Returns:** Adjusts performance for risk factors.  
 
+Yes, the index price of a security in a **Total Return Index (TR)** can be **different** from that in a **Net Total Return Index (NTR)** due to how dividends are treated.  
+
+### **Key Differences**  
+1. **Total Return Index (TR)**  
+   - Assumes all **gross dividends** (before taxes) are reinvested into the index.  
+   - Over time, the index level **grows faster** compared to a price return index.  
+   - **Example:** If a stock pays a $2 dividend, the full $2 is reinvested into the index.  
+
+2. **Net Total Return Index (NTR)**  
+   - Assumes **dividends are reinvested after deducting withholding taxes** (which vary by country).  
+   - Since less of the dividend is reinvested, the index level grows **slower** than TR.  
+   - **Example:** If a $2 dividend is subject to a 30% withholding tax, only $1.40 is reinvested.  
+
+### **Impact on Index Price of a Security**  
+- For a single security, the actual price of the stock remains the same across TR and NTR indices.  
+- However, the **index value** (or **index divisor-adjusted price**) differs because TR assumes full reinvestment, whereas NTR reflects post-tax reinvestment.  
+
+### **Practical Impact**  
+- **Institutional investors:** Prefer TR for performance measurement (especially if tax-exempt).  
+- **Cross-border investors:** NTR is more realistic because it accounts for tax implications.  
+- **Performance tracking:** Over long periods, TR indices will **outperform** NTR indices due to full dividend reinvestment.  
+
+Would you like an example calculation to illustrate the difference?
