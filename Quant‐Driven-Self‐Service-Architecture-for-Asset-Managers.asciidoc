@@ -8,31 +8,29 @@
               │   (Snowflake, BigQuery, S3, Delta Lake, Redshift)│
               └────────────┬──────────────────────┬─────────────┘
                            │                      │
-        ┌──────────────────▼──┐       ┌───────────▼──────────┐
-        │    Modeling Layer   │       │ Semantic / Metadata  │
-        │ (Databricks, Jupyter│       │ Layer (LookML, dbt,  │
-        │    RStudio, MATLAB) │       │ Alation, Collibra)   │
-        └──────┬──────────────┘       └───────────┬──────────┘
-               │                                   │
-  ┌────────────▼─────────────┐         ┌──────────▼─────────┐
-  │   Model Outputs (Tables) │         │ Business Logic &   │
-  │ (Predictions, Scores,    │         │ Security Rules     │
-  │ VaR, Forecasts, PnL, etc)│         └──────────┬─────────┘
-  └────────────┬─────────────┘                    │
-               │                                  │
-               │      ┌───────────────────────────▼───────────────────────────┐
-               │      │              BI / Dashboarding Layer                  │
-               │      │ Tableau | Power BI | Sigma | Looker | Excel Add-ins   │
-               │      └───────────────────────────┬───────────────────────────┘
-               │                                  │
-     ┌─────────▼─────────┐              ┌─────────▼─────────┐
-     │ Portfolio Managers│              │ Risk / Compliance │
-     └─────────┬─────────┘              └─────────┬─────────┘
-               │                                  │
-               └──────────────┬───────────────────┘
-                              ▼
-                   Self-Service Exploration
-                  - Filtering by strategy
-                  - Custom report downloads
-                  - Scenario comparison
-                  - Dynamic drill-downs
+        ┌──────────────────▼─────────┐┌───────────▼────────────┐
+        │  Modeling Layer (for       ││ Semantic / Metadata    │
+        │  Quants + Data Science)    │| Layer (LookML, dbt, etc│
+        │  [Self-Service for Quants] │| [Governed Definitions] │
+        │  Databricks, Jupyter, R    │|                        │
+        └──────┬─────────────────────┘└───────┬────────────────┘
+               │                              │
+               │                              │
+   ┌───────────▼────────────────────────────────────────────┐
+   │        Model Outputs (Predictions, Scores, VaR, etc)   │
+   │  Stored as Tables/Views in Data Warehouse or Data Lake │
+   └────────────────────┬───────────────────────────────────┘
+                        │
+                        ▼
+        ┌───────────────────────────────────────────────────────────────┐
+        │        BI / Dashboarding & Self-Service Exploration Layer     │
+        │ Tableau | Power BI | Looker | Sigma | Excel Add-ins           │
+        │   [Self-Service for PMs, Analysts, Risk, Product Teams]       │
+        └─────────┬───────────────────────────────┬─────────────────────┘
+                  │                               │
+     ┌────────────▼────────────┐      ┌───────────▼─────────────┐
+     │ Portfolio Managers      │      │ Risk, Product, Compliance│
+     │ [Self-Service Filters]  │      │ [Self-Service Alerts,    │
+     │ - Strategy comparison   │      │  Threshold Checks]       │
+     │ - Report downloads      │      └──────────────────────────┘
+     └─────────────────────────┘
