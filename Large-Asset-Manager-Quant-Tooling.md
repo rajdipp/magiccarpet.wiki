@@ -228,3 +228,42 @@ Refresh Schedule | Runs daily at 6AM via Databricks job & dashboard refreshes ev
 <p>Would you like a visual of this architecture or a sample stack tailored for a quant research team in an asset management context?</p></body></html><!--EndFragment-->
 </body>
 </html>
+
+                          ┌─────────────────────────────┐
+                          │   Source Data & Market Feeds │
+                          │  (e.g., Bloomberg, Refinitiv)│
+                          └────────────┬────────────────┘
+                                       │
+              ┌────────────────────────▼────────────────────────┐
+              │         Centralized Data Lake / Warehouse        │
+              │   (Snowflake, BigQuery, S3, Delta Lake, Redshift)│
+              └────────────┬──────────────────────┬─────────────┘
+                           │                      │
+        ┌──────────────────▼──┐       ┌───────────▼──────────┐
+        │    Modeling Layer   │       │ Semantic / Metadata  │
+        │ (Databricks, Jupyter│       │ Layer (LookML, dbt,  │
+        │    RStudio, MATLAB) │       │ Alation, Collibra)   │
+        └──────┬──────────────┘       └───────────┬──────────┘
+               │                                   │
+  ┌────────────▼─────────────┐         ┌──────────▼─────────┐
+  │   Model Outputs (Tables) │         │ Business Logic &   │
+  │ (Predictions, Scores,    │         │ Security Rules     │
+  │ VaR, Forecasts, PnL, etc)│         └──────────┬─────────┘
+  └────────────┬─────────────┘                    │
+               │                                  │
+               │      ┌───────────────────────────▼───────────────────────────┐
+               │      │              BI / Dashboarding Layer                  │
+               │      │ Tableau | Power BI | Sigma | Looker | Excel Add-ins   │
+               │      └───────────────────────────┬───────────────────────────┘
+               │                                  │
+     ┌─────────▼─────────┐              ┌─────────▼─────────┐
+     │ Portfolio Managers│              │ Risk / Compliance │
+     └─────────┬─────────┘              └─────────┬─────────┘
+               │                                  │
+               └──────────────┬───────────────────┘
+                              ▼
+                   Self-Service Exploration
+                  - Filtering by strategy
+                  - Custom report downloads
+                  - Scenario comparison
+                  - Dynamic drill-downs
